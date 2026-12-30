@@ -1,0 +1,19 @@
+services:
+  homework-api:
+    build: ./homework-api
+    image: homework-api:2.0
+    ports:
+      - "8080:8000"
+    volumes:
+      - logs:/logs
+
+  logs-api:
+    build: ./logs-api
+    image: logs-api:2.0
+    ports:
+      - "8081:8001"
+    volumes:
+      - logs:/logs
+
+volumes:
+  logs:
